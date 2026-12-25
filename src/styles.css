@@ -979,6 +979,60 @@ html {
   color: #1f2933;
 }
 
+/* ---------------- Christmas Day (25 Dec only) ----------------
+   Active while <html> has data-festive="christmas"; see
+   utils/useChristmas.ts. Works on top of both light and dark mode. */
+
+[data-festive="christmas"] {
+  --accent: #b3202c;
+}
+[data-festive="christmas"][data-theme="dark"] {
+  --accent: #ff7b72;
+}
+[data-festive="christmas"] .app-header {
+  background: #a51c28;
+  border-bottom-color: #a51c28;
+}
+[data-festive="christmas"] .app-header a {
+  color: #fff;
+}
+.christmas-banner {
+  margin: 0;
+  padding: 0.45rem 1rem;
+  background: #14532d;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1500;
+}
+.snowfall span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  /* Blue-grey edge keeps flakes visible on white surfaces. */
+  box-shadow: 0 0 3px rgba(70, 100, 130, 0.7);
+  opacity: 0.85;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  to {
+    transform: translate(var(--drift), calc(100vh + 24px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+
 /* ---------------- Theme toggle ---------------- */
 
 .app-header-right {
