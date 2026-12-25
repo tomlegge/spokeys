@@ -7,7 +7,9 @@ import AboutPage from "./pages/AboutPage";
 import PhotosPage from "./pages/PhotosPage";
 import StatsPage from "./pages/StatsPage";
 import TaggingPage from "./pages/TaggingPage";
+import Snowfall from "./components/Snowfall";
 import { UnitsToggle } from "./utils/units";
+import { useChristmas } from "./utils/useChristmas";
 
 type Theme = "light" | "dark";
 
@@ -24,6 +26,7 @@ function getInitialTheme(): Theme {
 
 export default function App() {
     const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const isChristmas = useChristmas();
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -39,9 +42,10 @@ export default function App() {
 
   return (
     <div className="app">
+      {isChristmas && <Snowfall />}
       <header className="app-header">
         <Link to="/" className="brand">
-          <span className="brand-mark" aria-hidden>🚴</span>
+          <span className="brand-mark" aria-hidden>{isChristmas ? "🎅" : "🚴"}</span>
           <span className="brand-text">Spokeys</span>
         </Link>
         <div className="app-header-right">
@@ -66,6 +70,9 @@ export default function App() {
           </button>          
         </div>
       </header>
+      {isChristmas && (
+        <p className="christmas-banner">🎄 Merry Christmas from Spokeys! 🎄</p>
+      )}
       <main className="app-main">
         <Routes>
           <Route path="/" element={<HomePage />} />
